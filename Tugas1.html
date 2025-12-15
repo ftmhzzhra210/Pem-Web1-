@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Biodata Mahasiswa</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+        .container {
+            width: 350px;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: block;
+            margin: 10px auto;
+        }
+        button {
+            margin: 5px 0;
+            width: 100%;
+            padding: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="biodata">
+    <h2>Biodata Mahasiswa</h2>
+    <p><strong>Nama:</strong> <span id="nama">Fatimah Azzahra</span></p>
+    <p><strong>NIM:</strong> <span id="nim">0110125083</span></p>
+    <p><strong>Program Studi:</strong> <span id="prodi">Sistem Informasi</span></p>
+    <img id="foto" src="c:\Users\ftmhz\Pictures\photos Pribadi\WhatsApp Image 2025-11-14 at 18.04.08_0227bc8b.jpg" alt="Foto Profil">
+</div>
+
+<br>
+<button onclick="ubahNama()">Ubah Nama</button>
+<button onclick="ubahProdi()">Ubah Program Studi</button>
+<button onclick="gantiFoto()">Ganti Foto</button>
+<button onclick="sembunyikan()">Sembunyikan Biodata</button>
+<button onclick="tampilkan()">Tampilkan Biodata</button>
+
+<script>
+    function ubahNama() {
+        document.getElementById("nama").innerHTML = "Nama Baru";
+    }
+
+    function ubahProdi() {
+        document.getElementById("prodi").innerHTML = "Sistem Informasi";
+    }
+
+    function gantiFoto() {
+        document.getElementById("foto").setAttribute("src", "https://via.placeholder.com/120/0000FF/FFFFFF");
+    }
+
+    function sembunyikan() {
+        document.getElementById("biodata").style.display = "none";
+    }
+
+    function tampilkan() {
+        document.getElementById("biodata").style.display = "block";
+    }
+</script>
+
+</body>
+</html>
+
+<body>
+    
+</body>
+</html>

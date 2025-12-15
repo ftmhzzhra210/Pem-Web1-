@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>FAQ Interaktif jQuery</title>
+    <!-- CDN jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .question {
+            padding: 10px;
+            margin-top: 10px;
+            background-color: #eee;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .answer {
+            display: none;
+            padding: 10px;
+            background-color: #fafafa;
+            border-left: 3px solid #007bff;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Frequently Asked Questions (FAQ)</h2>
+
+    <div class="faq">
+        <div class="question">1.Apa singkatan FAQ?</div>
+        <div class="answer">Frequently Asked Questions</div>
+
+        <div class="question">2. Apa kegunaan FAQ?</div>
+        <div class="answer">FAQ digunakan untuk menjawab pertanyaan yang sering diajukan.</div>
+
+        <div class="question">3. Apa itu DOM?</div>
+        <div class="answer">DOM adalah struktur dokumen HTML yang dapat dimanipulasi dengan JavaScript.</div>
+
+        <div class="question">4. Kenapa menggunakan jQuery?</div>
+        <div class="answer">Karena sintaksnya sederhana dan mudah dipahami pemula.</div>
+
+        <div class="question">5. Apa perbedaan JavaScript dan jQuery?</div>
+        <div class="answer">jQuery adalah library, sedangkan JavaScript adalah bahasa pemrograman.</div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        // Klik untuk tampil/sembunyi jawaban
+        $(".question").click(function () {
+            $(this).next(".answer").toggle();
+        });
+
+        // Hover efek warna biru
+        $(".question").hover(
+            function () {
+                $(this).css("background-color", "#007bff").css("color", "white");
+            },
+            function () {
+                $(this).css("background-color", "#eee").css("color", "black");
+            }
+        );
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Slideshow Gambar jQuery</title>
+    <!-- CDN jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+        .slideshow {
+            width: 400px;
+            margin: auto;
+            text-align: center;
+            background: #fff;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        img {
+            width: 100%;
+            border-radius: 8px;
+            display: none;
+        }
+        button {
+            margin: 10px 5px 0;
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="slideshow">
+    <h2>Slideshow Gambar</h2>
+    <img src="https://png.pngtree.com/png-vector/20250111/ourmid/pngtree-golden-retriever-dog-pictures-png-image_15147078.png" class="slide" style="display:block;">
+    <img src="https://png.pngtree.com/png-clipart/20250121/original/pngtree-cute-cat-image-png-image_20043054.png" class="slide">
+    <img src="https://media.istockphoto.com/id/523761634/id/foto/lucu-beruang-panda-memanjat-di-pohon.jpg?s=612x612&w=0&k=20&c=tg0izGKZALoV4Cfv47N2-rqCzVQCEL0hk5_3C3JNtgA=" class="slide">
+
+    <div>
+        <button id="prev">Prev</button>
+        <button id="next">Next</button>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        let index = 0;
+        const slides = $(".slide");
+
+        $("#next").click(function () {
+            slides.eq(index).fadeOut(500);
+            index = (index + 1) % slides.length;
+            slides.eq(index).fadeIn(500);
+        });
+
+        $("#prev").click(function () {
+            slides.eq(index).fadeOut(500);
+            index = (index - 1 + slides.length) % slides.length;
+            slides.eq(index).fadeIn(500);
+        });
+    });
+</script>
+
+</body>
+</html>
